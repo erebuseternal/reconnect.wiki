@@ -55,3 +55,36 @@ There are, I think, two general tasks here. One is recommendations of taxa, the 
 3. Setup an elasticsearch cluster 
 4. Index documents
 5. Setup a restful API to sit in front of the cluster
+
+### Ideas for Environment Features
+The Peterson field guide I have here has some pretty great habitat categories that roughly align with successions. So I can totally use these for starters. There's also more precise lists for each of the species which as I'm looking through seem like they could be standardized. So I could end up with arrays of areas in which they are found that are more specific than their 14 habitat types. 
+
+### Extra Filters
+It would also be cool to add things like:
+- what the plants can be used for
+- what kind of plant/fungi they are (taxonomic categories)
+- when identification should happen
+- when it's best to see them 
+
+Later when we have migrating animals we can just have multiple time-space records. 
+
+I think I can break up the identification, when to see, and when to eat or use into "uses" and "time ranges". Then, unless otherwise specified, so long as one use case is current you get a hit. So we've got use, taxa, range, time as the identifying features of a record. Then this other stuff is additional information that can be used to filter. For example if it's an edible, there might be different ways to use it. There obviously will be a range of different classification levels. And then there might be other things like whether it's blue or yellow (in the case of something like a flower). Habitat type and environment will be another one. 
+
+So what do we have for use cases?
+- Harvestable
+- Noteworthy (beautiful, nesting, plentiful, etc)
+- Identifiable (really most easily identified)
+
+Representations of Time and Space
+- Polygon(s)
+- Date Range
+
+And then for additional filters:
+- Habitat
+- Environment Clues
+- Specific uses
+- Taxa
+
+### The Actual Searching
+So for the "additional" filters searching will be easy as it's just keyword searches. Same thing for the use cases. Space and time are the tricky ones. Time can be handled by start and end dates. Looks like we can use geoshapes in elasticsearch and do all kinds of useful geospatial joins. So we really just need to index this stuff and we should be good to go. 
+
