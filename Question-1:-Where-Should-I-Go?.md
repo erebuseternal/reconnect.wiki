@@ -8,3 +8,7 @@ So if I'm trying to identify where a particular taxa might exist, what I'm reall
 What I'd like to start with is a particular group of taxa (like trees) and then work out what kinds of filtering layers I'd want to have. 
 
 Alright according to **Trees of North America** by the National Audubon Society the first two major defining factors of tree ranges is temperature and rainfall which effectively define their _climate envelopes_.
+
+I want to index all of the spatial data using H3 grid cells - https://h3geo.org/
+
+I think I found the temperature and precipitation data I want to use: https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_GRIDMET
